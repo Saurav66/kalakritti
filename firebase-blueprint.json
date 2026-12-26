@@ -1,0 +1,285 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog item for KalaKritti Crafts including DIY kits, finished crafts, watercolors, and brushes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "artKey": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "price": { "type": "number" },
+        "shortDescription": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "includes": { "type": "array" },
+        "materials": { "type": "string", "maxLength": 200 },
+        "dimensions": { "type": "string", "maxLength": 120 },
+        "stock": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "leadTime": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "artKey", "price", "shortDescription", "description", "stock", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account details and saved shipping address (PII strictly owner/admin scoped).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "addressLine": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 100 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Storefront order or custom commission tracked in the customer portal.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "shippingPhone": { "type": "string", "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "shippingCity": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "shippingPostalCode": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "orderType": { "type": "string", "enum": ["store", "custom"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Sketching",
+            "Crafting",
+            "Painting & Glazing",
+            "Quality Check",
+            "Ready to Ship",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "paymentMethod": { "type": "string", "enum": ["card", "upi", "cod", "payu", "whatsapp"] },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Cash on Delivery", "Pending Quote", "Pending PayU", "Payment Failed"] },
+        "paymentRef": { "type": "string", "maxLength": 80 },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "customBrief": { "type": "string", "maxLength": 1200 },
+        "customPalette": { "type": "string", "maxLength": 120 },
+        "customDimensions": { "type": "string", "maxLength": 120 },
+        "targetDate": { "type": "string", "maxLength": 40 },
+        "makerNote": { "type": "string", "maxLength": 600 },
+        "trackingCode": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "orderType",
+        "status",
+        "paymentMethod",
+        "paymentStatus",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "itemCount",
+        "itemsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item subcollection document under an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "artKey": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "note": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["orderId", "customerId", "productId", "title", "category", "artKey", "unitPrice", "quantity"]
+    },
+    "OrderUpdate": {
+      "title": "OrderUpdate",
+      "description": "Progress log milestone for tracking handmade & custom orders.",
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Sketching",
+            "Crafting",
+            "Painting & Glazing",
+            "Quality Check",
+            "Ready to Ship",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "note": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["customer", "studio"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["stage", "note", "authorId", "authorName", "authorRole", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between a customer and KalaKritti studio.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 24 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "lastMessagePreview": { "type": "string", "maxLength": 200 },
+        "lastSenderRole": { "type": "string", "enum": ["customer", "studio"] },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "unreadByStudio": { "type": "boolean" },
+        "unreadByCustomer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "subject",
+        "lastMessagePreview",
+        "lastSenderRole",
+        "status",
+        "unreadByStudio",
+        "unreadByCustomer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a studio conversation thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["customer", "studio"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Optional additional studio admin whitelist document (never client writable).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "ProductImage": {
+      "title": "ProductImage",
+      "description": "Compressed custom product photograph uploaded by the studio owner.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": { "type": "string", "minLength": 30, "maxLength": 350000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "dataUrl", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront connection settings (WhatsApp Business number, greeting, studio note). No payment secrets stored here.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "whatsappGreeting": { "type": "string", "maxLength": 240 },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "studioCity": { "type": "string", "maxLength": 80 },
+        "studioEmail": { "type": "string", "maxLength": 160 },
+        "announcementText": { "type": "string", "maxLength": 160 },
+        "freeShippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "collections": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whatsappNumber", "whatsappGreeting", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public craft catalog; readable by all visitors, writable only by studio admin."
+    },
+    "/productImages/{productId}": {
+      "schema": { "$ref": "#/entities/ProductImage" },
+      "description": "Compressed custom photos uploaded by studio owner; publicly readable, admin-only write."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store contact & WhatsApp Business configuration; readable by visitors, writable only by admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and shipping details; strictly owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist; read-only to self or admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Storefront and custom orders; strictly owner or studio admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order line items; gated by parent order ownership or admin."
+    },
+    "/orders/{orderId}/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/OrderUpdate" },
+      "description": "Progress timeline milestones; readable by owner/admin, writable by admin (or initial creation milestone by owner)."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Customer-to-studio direct messaging threads; strictly owner or admin."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Individual messages in a thread; gated by parent conversation ownership or admin."
+    }
+  }
+}

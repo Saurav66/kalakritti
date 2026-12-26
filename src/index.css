@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  /* Brand palette from Things, Inc design system */
+  --color-balloon-pink: #F177A4;
+  --color-balloon-berry: #9D2F55;
+  --color-sunbeam: #FFF067;
+  --color-play-green: #53E84D;
+  --color-sky-field: #50B3FF;
+  --color-cloud: #FAFAFA;
+  --color-mist: #D2E4FF;
+  --color-midnight: #07002F;
+
+  /* Semantic tokens mapped across the whole storefront */
+  --color-paper: var(--surface-canvas);
+  --color-linen: var(--surface-raised);
+  --color-card: var(--surface-card);
+  --color-card-hover: var(--surface-hover);
+  --color-oat: var(--border-subtle);
+  --color-oat-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-clay: var(--text-secondary);
+  --color-sage: var(--accent-primary);
+  --color-sage-deep: var(--accent-hover);
+  --color-sage-soft: var(--accent-soft);
+  --color-ochre: var(--accent-berry);
+  --color-plum: var(--accent-pink);
+  --color-rust: var(--accent-rust);
+  --color-cta-fg: var(--cta-text);
+}
+
+/* Light Theme (Default) — Playful Sky & Graph-Paper World */
+:root {
+  --surface-canvas: #EAF3FF;
+  --surface-raised: #D2E4FF;
+  --surface-card: #FAFAFA;
+  --surface-hover: #FFFFFF;
+  --border-subtle: #B6D2FA;
+  --border-strong: #50B3FF;
+  --text-primary: #07002F;
+  --text-secondary: #3E4668;
+  --accent-primary: #1473CC;
+  --accent-hover: #0E5AA3;
+  --accent-soft: #DCEBFF;
+  --accent-berry: #9D2F55;
+  --accent-pink: #F177A4;
+  --accent-rust: #B53048;
+  --cta-text: #FAFAFA;
+  --sky-hero: linear-gradient(180deg, #50B3FF 0%, #8FD0FF 52%, #D2E4FF 88%, #EAF3FF 100%);
+  --graph-line: rgba(80, 179, 255, 0.24);
+  --balloon-shadow: 0 2px 0 #9D2F55, 0 4px 0 #9D2F55, 0 6px 0 #822243, 0 12px 24px rgba(157, 47, 85, 0.22);
+  color-scheme: light;
+}
+
+/* Dark Theme — Night Sky & Chalk Grid Variant */
+:root.dark {
+  --surface-canvas: #091124;
+  --surface-raised: #101B36;
+  --surface-card: #152242;
+  --surface-hover: #1C2D56;
+  --border-subtle: #243763;
+  --border-strong: #50B3FF;
+  --text-primary: #FAFAFA;
+  --text-secondary: #B2C3E6;
+  --accent-primary: #50B3FF;
+  --accent-hover: #76C4FF;
+  --accent-soft: #132A4F;
+  --accent-berry: #F177A4;
+  --accent-pink: #F177A4;
+  --accent-rust: #FF7A8E;
+  --cta-text: #07002F;
+  --sky-hero: linear-gradient(180deg, #0D2B5E 0%, #101E42 60%, #091124 100%);
+  --graph-line: rgba(80, 179, 255, 0.14);
+  --balloon-shadow: 0 2px 0 #9D2F55, 0 4px 0 #9D2F55, 0 6px 0 #701C3A, 0 12px 26px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  ::selection {
+    background-color: rgba(241, 119, 164, 0.35);
+    color: var(--text-primary);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #50B3FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature pale blue graph-paper canvas */
+.graph-paper {
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(to right, var(--graph-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--graph-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Clear Sky Hero Backdrop */
+.sky-field-backdrop {
+  background-image: var(--sky-hero);
+}
+
+/* Playful inflated Balloon Pink 3D lettering */
+.balloon-title {
+  color: #F177A4;
+  -webkit-text-stroke: 1.5px #9D2F55;
+  paint-order: stroke fill;
+  text-shadow: var(--balloon-shadow);
+}
+
+/* Subtle playful card bounce / lift */
+.bento-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bento-card:hover {
+  transform: translateY(-3px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #50B3FF;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0.7;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

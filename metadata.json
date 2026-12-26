@@ -1,0 +1,6 @@
+{
+  "name": "KalaKritti Crafts",
+  "description": "Handcrafted artisanal items, paint-your-own DIY watercolor craft kits, custom commissions, secure checkout, order tracking portal, and maker messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
