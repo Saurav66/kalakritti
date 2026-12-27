@@ -60,6 +60,8 @@ export function HomeView({
   const featured = products.filter((p) => p.isFeatured).slice(0, 6);
   const displayList = featured.length >= 3 ? featured : products.slice(0, 6);
   const waUrl = buildWhatsappUrl(settings);
+  const freeShippingThreshold = settings.freeShippingThreshold ?? 999;
+  const standardShippingFee = settings.standardShippingFee ?? 79;
 
   const estimatorOptions = products.slice(0, 5);
   const [estProductId, setEstProductId] = useState(estimatorOptions[0]?.id || '');
@@ -116,6 +118,52 @@ export function HomeView({
                   Shop Tempera &amp; Brushes
                 </button>
               )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Shopping information" className="border-b border-oat bg-card">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="flex items-start gap-3">
+            <span className="w-9 h-9 shrink-0 rounded-xl bg-[#E7F1FC] dark:bg-[#203753] text-[#225487] dark:text-[#B7D9FF] flex items-center justify-center">
+              <PackageCheck className="w-[18px] h-[18px]" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-ink">Know what’s in your kit</p>
+              <p className="text-xs text-clay mt-0.5 leading-relaxed">Check each listing for materials and included pieces.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="w-9 h-9 shrink-0 rounded-xl bg-[#E8F5EA] dark:bg-[#203B2B] text-[#24623B] dark:text-[#A9E5B8] flex items-center justify-center">
+              <Truck className="w-[18px] h-[18px]" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-ink">
+                {freeShippingThreshold > 0
+                  ? `Free shipping at ${formatINR(freeShippingThreshold)}+`
+                  : 'Free shipping on every order'}
+              </p>
+              <p className="text-xs text-clay mt-0.5 leading-relaxed">
+                {freeShippingThreshold > 0
+                  ? `${formatINR(standardShippingFee)} shipping below ${formatINR(freeShippingThreshold)}.`
+                  : 'Shipping is on us.'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="w-9 h-9 shrink-0 rounded-xl bg-[#FCE8F0] dark:bg-[#492B3B] text-[#842C4A] dark:text-[#FFC2D7] flex items-center justify-center">
+              <MessageCircle className="w-[18px] h-[18px]" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-ink">Planning a party or class?</p>
+              <button
+                type="button"
+                onClick={() => onNavigate('custom')}
+                className="text-xs font-semibold text-sage hover:underline underline-offset-2 mt-0.5 cursor-pointer"
+              >
+                Ask about bulk and custom orders
+              </button>
             </div>
           </div>
         </div>
