@@ -76,26 +76,25 @@ export function HomeView({
 
   return (
     <div>
-      {/* Clear Sky Greeting Band (restrained 40-44px hero greeting per design spec) */}
-      <section className="sky-field-backdrop border-b border-[#50B3FF]/30">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center animate-fade-up">
-          <div className="max-w-2xl mx-auto space-y-5">
-            <p className="font-mono text-xs sm:text-[13px] tracking-[0.06em] text-[#07002F]/80 dark:text-[#D2E4FF] font-medium">
-              DIY Kids Coloring Toys · Designs · Tempera Colors &amp; Brushes
+      <section className="sky-field-backdrop border-b border-oat">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-12 pb-14 sm:pt-16 sm:pb-20 text-center animate-fade-up">
+          <div className="max-w-3xl mx-auto space-y-5">
+            <p className="inline-flex items-center rounded-full border border-[#50B3FF]/35 bg-white/70 dark:bg-[#101B36]/80 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs tracking-[0.04em] text-[#07002F]/80 dark:text-[#D2E4FF] font-medium">
+              DIY craft kits <span className="mx-2 text-[#9D2F55]">·</span> Paints <span className="mx-2 text-[#9D2F55]">·</span> Gifts
             </p>
-            <h1 className="text-[2.25rem] sm:text-[2.75rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#07002F] dark:text-[#FAFAFA] text-balance">
-              Color every design with paints you pick yourself.
+            <h1 className="text-[2.5rem] sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#07002F] dark:text-[#FAFAFA] text-balance">
+              Make it. Paint it. Make it yours.
             </h1>
-            <p className="text-base text-[#07002F]/80 dark:text-[#D2E4FF] leading-relaxed max-w-xl mx-auto">
-              Publish fresh coloring designs for kids, bundle non-toxic Tempera paint pots and brushes, and ship single toys or bulk party packs across India.
+            <p className="text-base sm:text-lg text-[#07002F]/75 dark:text-[#D2E4FF] leading-relaxed max-w-2xl mx-auto">
+              Screen-free craft kits, Tempera colors, and thoughtful gifts for little makers — for home, parties, and classrooms.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('gallery')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#07002F] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#07002F] text-sm font-bold hover:bg-[#9D2F55] dark:hover:bg-[#F177A4] transition-colors cursor-pointer whitespace-nowrap shadow-[0_4px_0_rgba(7,0,47,0.2)]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#07002F] dark:bg-[#FAFAFA] text-[#FAFAFA] dark:text-[#07002F] text-sm font-bold hover:bg-[#9D2F55] dark:hover:bg-[#F177A4] transition-colors cursor-pointer whitespace-nowrap shadow-[0_5px_14px_rgba(7,0,47,0.16)]"
               >
-                Explore Designs
+                Shop the collection
                 <ArrowRight className="w-4 h-4" />
               </button>
               {waUrl ? (
@@ -121,16 +120,6 @@ export function HomeView({
           </div>
         </div>
       </section>
-
-      {/* Block 1: Signature Things, Inc Bento Showcase on Graph Paper */}
-      <BentoShowcase
-        products={products}
-        collections={collections}
-        isAdmin={isAdmin}
-        onOpenCollection={onOpenCollection}
-        onOpenAllShop={() => onNavigate('gallery')}
-        onAddNewProduct={onAddNewProduct}
-      />
 
       {/* Featured Shelf: Live Published Designs & Raw Materials */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
@@ -179,7 +168,7 @@ export function HomeView({
             return (
               <article
                 key={product.id}
-                className="bento-card group flex flex-col bg-card border-2 border-oat hover:border-[#50B3FF] rounded-[1rem] p-4 shadow-[0_6px_18px_rgba(7,0,47,0.05)]"
+                className="bento-card group flex flex-col bg-card border border-oat hover:border-[#50B3FF] rounded-2xl p-4 shadow-[0_8px_24px_rgba(7,0,47,0.045)]"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[0.75rem] bg-linen border border-oat mb-4">
                   <button
@@ -285,6 +274,15 @@ export function HomeView({
           })}
         </div>
       </section>
+
+      <BentoShowcase
+        products={products}
+        collections={collections}
+        isAdmin={isAdmin}
+        onOpenCollection={onOpenCollection}
+        onOpenAllShop={() => onNavigate('gallery')}
+        onAddNewProduct={onAddNewProduct}
+      />
 
       {/* Shop by Category & Budget */}
       <section className="graph-paper border-t border-b border-oat py-16 lg:py-20">
@@ -476,33 +474,33 @@ export function HomeView({
           {[
             {
               icon: Sparkles,
-              bg: 'bg-[#FFF067] text-[#07002F]',
+              bg: 'bg-[#FFF6D6] text-[#7A5600] dark:bg-[#463B22] dark:text-[#FFE39A]',
               title: 'Pick Your Own Colors',
               text: 'Every design invites kids to pick shades freely instead of rigid fill-by-number rules.',
             },
             {
               icon: Gift,
-              bg: 'bg-[#F177A4] text-[#07002F]',
+              bg: 'bg-[#FCE8F0] text-[#842C4A] dark:bg-[#492B3B] dark:text-[#FFC2D7]',
               title: 'Dozens of Designs',
-              text: 'Publish new themes anytime from Studio Manager — animals, festive icons, space & more.',
+              text: 'Find animals, festive favorites, space themes, and more in the growing collection.',
             },
             {
               icon: PackageCheck,
-              bg: 'bg-[#53E84D] text-[#07002F]',
+              bg: 'bg-[#E8F5EA] text-[#24623B] dark:bg-[#203B2B] dark:text-[#A9E5B8]',
               title: 'Tempera & Brushes',
               text: 'Stock smooth washable Tempera paint pots and artist brushes alongside every DIY toy.',
             },
             {
               icon: Truck,
-              bg: 'bg-[#50B3FF] text-[#07002F]',
+              bg: 'bg-[#E7F1FC] text-[#225487] dark:bg-[#203753] dark:text-[#B7D9FF]',
               title: 'Pan-India Shipping',
-              text: 'Track every order from packing to delivery with PayU, COD, and WhatsApp Business.',
+              text: 'Order from anywhere in India and follow your delivery updates along the way.',
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
               <div key={item.title} className="space-y-3">
-                <div className={`w-10 h-10 rounded-full border-2 border-[#07002F] flex items-center justify-center ${item.bg}`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${item.bg}`}>
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-extrabold text-ink tracking-[-0.015em]">{item.title}</h3>

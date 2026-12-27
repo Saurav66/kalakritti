@@ -36,24 +36,24 @@
 
 /* Light Theme (Default) — Playful Sky & Graph-Paper World */
 :root {
-  --surface-canvas: #EAF3FF;
-  --surface-raised: #D2E4FF;
+  --surface-canvas: #F5F8FC;
+  --surface-raised: #EAF1FA;
   --surface-card: #FAFAFA;
   --surface-hover: #FFFFFF;
-  --border-subtle: #B6D2FA;
-  --border-strong: #50B3FF;
+  --border-subtle: #DCE5F0;
+  --border-strong: #7AAFE8;
   --text-primary: #07002F;
   --text-secondary: #3E4668;
-  --accent-primary: #1473CC;
-  --accent-hover: #0E5AA3;
-  --accent-soft: #DCEBFF;
+  --accent-primary: #2563B8;
+  --accent-hover: #1D4F96;
+  --accent-soft: #EAF2FC;
   --accent-berry: #9D2F55;
   --accent-pink: #F177A4;
   --accent-rust: #B53048;
   --cta-text: #FAFAFA;
-  --sky-hero: linear-gradient(180deg, #50B3FF 0%, #8FD0FF 52%, #D2E4FF 88%, #EAF3FF 100%);
-  --graph-line: rgba(80, 179, 255, 0.24);
-  --balloon-shadow: 0 2px 0 #9D2F55, 0 4px 0 #9D2F55, 0 6px 0 #822243, 0 12px 24px rgba(157, 47, 85, 0.22);
+  --sky-hero: linear-gradient(180deg, #DCEEFF 0%, #EAF3FC 58%, #F5F8FC 100%);
+  --graph-line: rgba(80, 140, 205, 0.12);
+  --balloon-shadow: 0 2px 0 #9D2F55, 0 4px 0 #822243, 0 8px 18px rgba(157, 47, 85, 0.16);
   color-scheme: light;
 }
 
