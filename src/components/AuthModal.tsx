@@ -29,8 +29,8 @@ export function AuthModal({
   onClose,
   onGoogleSignIn,
   onPhoneVerified,
-  heading = 'Sign in with Phone',
-  subtitle = 'Verify your mobile number with an SMS OTP to place orders and track deliveries.',
+  heading = 'Sign in or create an account',
+  subtitle = 'Use your mobile number and a one-time SMS code. New numbers create an account automatically.',
 }: AuthModalProps) {
   const [countryCode, setCountryCode] = useState('+91');
   const [localPhone, setLocalPhone] = useState('');
@@ -79,29 +79,59 @@ export function AuthModal({
   const fullPhone = `${countryCode}${digits}`;
 
   const getFriendlyPhoneError = (err: unknown): string => {
-    const code = (err as { code?: string })?.code || '';
+    const code = typeof err === 'object' && err !== null && 'code' in err
+      ? String(err.code)
+      : '';
     if (code === 'auth/invalid-phone-number') {
       return 'Please enter a valid mobile number (e.g., 9876543210).';
     }
     if (code === 'auth/operation-not-allowed') {
-      return 'Phone Sign-In is not enabled yet in Firebase Console. Enable Authentication → Sign-in method → Phone, or use Google below for now.';
+      return 'Phone sign-in is disabled for this app. Enable Authentication → Sign-in method → Phone in Firebase Console, or continue with Google.';
     }
     if (code === 'auth/unauthorized-domain') {
-      return 'Add this website domain under Firebase Console → Authentication → Settings → Authorized domains to send SMS OTP.';
-    }
-    if (code === 'auth/too-many-requests') {
-      return 'Too many OTP attempts from this device. Please wait a few minutes and try again.';
+      return 'This website is not authorized for sign-in yet. Add kalakritti.com under Firebase Console → Authentication → Settings → Authorized domains.';
     }
     if (code === 'auth/invalid-verification-code') {
       return 'That 6-digit OTP is incorrect. Please check the SMS and try again.';
     }
-    if (code === 'auth/code-expired') {
+    if (code === 'auth/code-expired' || code === 'auth/session-expired') {
       return 'This OTP expired. Please tap Resend OTP for a fresh code.';
     }
-    if (code === 'auth/captcha-check-failed') {
-      return 'Security check failed. Refresh the page and try again.';
+    if (code === 'auth/too-many-requests' || code === 'auth/quota-exceeded') {
+      return 'Too many verification attempts. Wait a while before requesting another code.';
+    }
+    if (code === 'auth/captcha-check-failed' || code === 'auth/invalid-app-credential' || code === 'auth/missing-app-credential') {
+      return 'The phone verification check failed. Refresh the page and try again; if it continues, check Firebase reCAPTCHA and authorized-domain settings.';
+    }
+    if (code === 'auth/network-request-failed') {
+      return 'Could not reach Firebase. Check your internet connection and try again.';
     }
     return 'Could not send OTP right now. Confirm Phone Auth is enabled in Firebase Console or try Google sign-in below.';
+  };
+
+  const getFriendlyGoogleError = (err: unknown): string => {
+    const code = typeof err === 'object' && err !== null && 'code' in err
+      ? String(err.code)
+      : '';
+    if (code === 'auth/popup-closed-by-user') {
+      return 'The Google sign-in window was closed before sign-in finished.';
+    }
+    if (code === 'auth/popup-blocked') {
+      return 'Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.';
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return 'This website is not authorized for sign-in yet. Add kalakritti.com under Firebase Console → Authentication → Settings → Authorized domains.';
+    }
+    if (code === 'auth/operation-not-allowed') {
+      return 'Google sign-in is disabled for this app. Enable the Google provider under Firebase Console → Authentication → Sign-in method.';
+    }
+    if (code === 'auth/network-request-failed') {
+      return 'Could not reach Google or Firebase. Check your internet connection and try again.';
+    }
+    if (code === 'auth/account-exists-with-different-credential') {
+      return 'An account already uses this email with another sign-in method. Sign in with that method first.';
+    }
+    return 'Google sign-in could not complete. Check that the Google provider is enabled and kalakritti.com is listed as an authorized domain in Firebase.';
   };
 
   const handleSendOtp = async (e?: React.FormEvent) => {
@@ -183,8 +213,8 @@ export function AuthModal({
     try {
       await onGoogleSignIn();
       onClose();
-    } catch {
-      setErrorMsg('Google sign-in was cancelled.');
+    } catch (err) {
+      setErrorMsg(getFriendlyGoogleError(err));
     } finally {
       setGoogleBusy(false);
     }
@@ -274,7 +304,7 @@ export function AuthModal({
                 disabled={sending || digits.length < 7}
                 className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#07002F] dark:bg-[#50B3FF] text-[#FAFAFA] dark:text-[#07002F] text-sm font-bold hover:bg-[#9D2F55] dark:hover:bg-[#F177A4] disabled:opacity-40 transition-colors cursor-pointer"
               >
-                {sending ? 'Sending OTP...' : 'Send 6-Digit OTP'}
+                {sending ? 'Sending OTP...' : 'Continue with SMS code'}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
@@ -347,7 +377,7 @@ export function AuthModal({
             <div className="pt-4 border-t border-oat space-y-3">
               <div className="flex items-center gap-1.5 text-[11px] text-clay justify-center">
                 <ShieldCheck className="w-3.5 h-3.5 text-sage shrink-0" />
-                <span>Orders stay linked to your mobile number</span>
+                <span>Your account stays linked to your verified sign-in</span>
               </div>
 
               <button
@@ -356,7 +386,7 @@ export function AuthModal({
                 onClick={handleGoogle}
                 className="w-full py-2.5 rounded-full border-2 border-oat bg-paper text-xs font-bold text-ink hover:border-[#50B3FF] hover:bg-card transition-colors cursor-pointer disabled:opacity-50"
               >
-                {googleBusy ? 'Opening Google...' : 'Studio Owner / Continue with Google'}
+                {googleBusy ? 'Opening Google...' : 'Continue with Google'}
               </button>
             </div>
           ) : null}
